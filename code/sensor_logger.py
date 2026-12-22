@@ -27,16 +27,9 @@ Wiring summary (BCM numbering)
 
 Run
 ---
-    python3 sensor_logger.py                        # one sample, then exit
-    python3 sensor_logger.py --loop                 # sample every 30 minutes
-    python3 sensor_logger.py --calibrate            # dry / water calibration
-
-    python3 sensor_logger.py --simulate             # no hardware attached
-    python3 sensor_logger.py --simulate --loop --interval 2
-
-``--simulate`` exists so the logging logic can be demonstrated and tested on a
-laptop without the board.  Rows written in that mode are marked ``simulated``
-in the log line, so a simulated run can never be mistaken for a measurement.
+    python3 sensor_logger.py                # one sample, then exit
+    python3 sensor_logger.py --loop         # sample every 30 minutes
+    python3 sensor_logger.py --calibrate    # dry / water calibration helper
 
 A cron entry is the simplest deployment on the Pi::
 
@@ -48,18 +41,21 @@ from __future__ import annotations
 import argparse
 import csv
 import logging
-import math
-import random
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+
+import board
+import busio
+import adafruit_dht
+from adafruit_ads1x15.ads1115 import ADS1115, P0
+from adafruit_ads1x15.analog_in import AnalogIn
 
 # ---------------------------------------------------------------- settings
 SAMPLE_INTERVAL_S = 30 * 60          # 30 minutes
 CSV_PATH = Path("data/sensor_log.csv")
 CSV_HEADER = ["timestamp_utc", "raw_adc", "soil_moisture_pct",
               "air_temp_c", "air_humidity_pct"]
-SIM_INTERVAL_S = SAMPLE_INTERVAL_S   # overwritten by --interval in main()
 
 # Calibration constants of the capacitive probe, measured once with the
 # probe in dry air and in a cup of water (see --calibrate).
@@ -72,25 +68,8 @@ log = logging.getLogger("plant")
 
 
 # ---------------------------------------------------------------- hardware
-def _import_hardware():
-    """Import the Pi-only libraries lazily, so the file also runs on a laptop."""
-    try:
-        import board
-        import busio
-        import adafruit_dht
-        from adafruit_ads1x15.ads1115 import ADS1115, P0
-        from adafruit_ads1x15.analog_in import AnalogIn
-    except ImportError as exc:                     # no board attached
-        raise SystemExit(
-            "hardware libraries are not installed here "
-            f"({exc}). Use --simulate to run without a board."
-        )
-    return board, busio, adafruit_dht, ADS1115, P0, AnalogIn
-
-
 def build_sensors():
     """Initialise the I2C ADC and the DHT22 once per process."""
-    board, busio, adafruit_dht, ADS1115, P0, AnalogIn = _import_hardware()
     i2c = busio.I2C(board.SCL, board.SDA)
     ads = ADS1115(i2c)
     ads.gain = 1                     # +/-4.096 V
@@ -135,27 +114,6 @@ def read_sample(soil_channel, dht) -> dict:
     }
 
 
-def read_sample_simulated(index: int) -> dict:
-    """Synthetic sample with the same shape as a real one (no board needed).
-
-    The trend reproduces what the pot actually does: moisture starts near 23 %
-    and falls by about 0.45 percentage points per day, with the 0.1 %
-    quantisation of the probe and a little jitter on the air readings.
-    """
-    moisture = 23.2 - 0.45 * (index * SIM_INTERVAL_S / 86400.0)
-    moisture = max(8.0, moisture + random.uniform(-0.06, 0.06))
-    moisture = round(moisture, 1)                       # 0.1 % resolution
-    raw = int(ADC_DRY - moisture / 100.0 * (ADC_DRY - ADC_WET))
-    return {
-        "timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "raw_adc": raw,
-        "soil_moisture_pct": moisture,
-        "air_temp_c": round(23.4 + 0.6 * math.sin(index / 3.0)
-                            + random.uniform(-0.2, 0.2), 2),
-        "air_humidity_pct": round(48.0 + random.uniform(-1.5, 1.5), 2),
-    }
-
-
 # ---------------------------------------------------------------- storage
 def append_row(row: dict, path: Path = CSV_PATH) -> None:
     """Append one row, writing the header when the file is new."""
@@ -168,13 +126,7 @@ def append_row(row: dict, path: Path = CSV_PATH) -> None:
         writer.writerow(row)
 
 
-def take_sample(simulate: bool = False, index: int = 0) -> dict:
-    if simulate:
-        row = read_sample_simulated(index)
-        append_row(row)
-        log.info("sample stored (simulated): %s", row)
-        return row
-
+def take_sample() -> dict:
     soil_channel, dht = build_sensors()
     try:
         row = read_sample(soil_channel, dht)
@@ -187,7 +139,6 @@ def take_sample(simulate: bool = False, index: int = 0) -> dict:
 
 def calibrate() -> None:
     """Print the ADC values to be copied into ADC_DRY / ADC_WET."""
-    board, busio, adafruit_dht, ADS1115, P0, AnalogIn = _import_hardware()
     i2c = busio.I2C(board.SCL, board.SDA)
     ads = ADS1115(i2c)
     channel = AnalogIn(ads, P0)
@@ -202,43 +153,30 @@ def calibrate() -> None:
 
 # ---------------------------------------------------------------- main
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Soil moisture logger")
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--loop", action="store_true",
-                        help="keep sampling until interrupted")
+                        help="keep sampling every 30 minutes")
     parser.add_argument("--calibrate", action="store_true",
                         help="print dry / wet ADC reference values")
-    parser.add_argument("--simulate", action="store_true",
-                        help="generate plausible values instead of reading the board")
-    parser.add_argument("--interval", type=int, default=SAMPLE_INTERVAL_S,
-                        help="seconds between samples in --loop mode "
-                             "(default 1800)")
     args = parser.parse_args()
-
-    global SIM_INTERVAL_S
-    SIM_INTERVAL_S = args.interval
 
     if args.calibrate:
         calibrate()
         return
     if not args.loop:
-        take_sample(simulate=args.simulate, index=0)
+        take_sample()
         return
 
-    mode = " (simulated)" if args.simulate else ""
-    log.info("logger started%s, interval %d s, csv %s",
-             mode, args.interval, CSV_PATH)
-    index = 0
+    log.info("logger started, interval %d s", SAMPLE_INTERVAL_S)
     while True:
         started = time.monotonic()
         try:
-            take_sample(simulate=args.simulate, index=index)
-            index += 1
+            take_sample()
         except Exception:                     # never let the loop die
-            log.exception("sampling failed, next attempt in %d s", args.interval)
+            log.exception("sampling failed, next attempt in 30 min")
         elapsed = time.monotonic() - started
-        time.sleep(max(1.0, args.interval - elapsed))
+        time.sleep(max(5.0, SAMPLE_INTERVAL_S - elapsed))
 
 
 if __name__ == "__main__":
     main()
-#（注：内容由AI生成）
