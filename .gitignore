@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# on-device logger output (never commit raw logging data)
+data/sensor_log.csv
+logs/
+
+# local report build artefacts
+*.aux
+*.log
+*.toc
