@@ -1,0 +1,19 @@
+{
+  "with_temperature": {
+    "model": {
+      "mae": 0.089,
+      "rmse": 0.112,
+      "r2": 0.328,
+      "skill_vs_persistence_pct": -183.7
+    },
+    "epochs_total": 851
+  },
+  "rate_only": {
+    "model": {
+      "mae": 0.065,
+      "rmse": 0.077,
+      "r2": 0.684,
+      "skill_vs_persistence_pct": -33.5
+    }
+  }
+}

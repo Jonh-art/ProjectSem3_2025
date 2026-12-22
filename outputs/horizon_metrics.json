@@ -1,0 +1,80 @@
+{
+  "1": {
+    "model": {
+      "mae": 0.003,
+      "rmse": 0.005,
+      "r2": 0.999,
+      "skill_vs_persistence_pct": 68.4
+    },
+    "persistence": {
+      "mae": 0.004,
+      "rmse": 0.009,
+      "r2": 0.997
+    }
+  },
+  "3": {
+    "model": {
+      "mae": 0.013,
+      "rmse": 0.018,
+      "r2": 0.988,
+      "skill_vs_persistence_pct": 48.7
+    },
+    "persistence": {
+      "mae": 0.013,
+      "rmse": 0.025,
+      "r2": 0.976
+    }
+  },
+  "6": {
+    "model": {
+      "mae": 0.03,
+      "rmse": 0.038,
+      "r2": 0.938,
+      "skill_vs_persistence_pct": 24.9
+    },
+    "persistence": {
+      "mae": 0.025,
+      "rmse": 0.044,
+      "r2": 0.917
+    }
+  },
+  "12": {
+    "model": {
+      "mae": 0.048,
+      "rmse": 0.059,
+      "r2": 0.814,
+      "skill_vs_persistence_pct": 21.6
+    },
+    "persistence": {
+      "mae": 0.045,
+      "rmse": 0.067,
+      "r2": 0.763
+    }
+  },
+  "24": {
+    "model": {
+      "mae": 0.076,
+      "rmse": 0.096,
+      "r2": 0.301,
+      "skill_vs_persistence_pct": -16.3
+    },
+    "persistence": {
+      "mae": 0.065,
+      "rmse": 0.089,
+      "r2": 0.399
+    }
+  },
+  "48": {
+    "model": {
+      "mae": 0.34,
+      "rmse": 0.506,
+      "r2": -33.234,
+      "skill_vs_persistence_pct": -1130.3
+    },
+    "persistence": {
+      "mae": 0.119,
+      "rmse": 0.144,
+      "r2": -1.783
+    }
+  }
+}

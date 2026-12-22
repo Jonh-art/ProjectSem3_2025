@@ -1,0 +1,222 @@
+{
+  "quality": {
+    "station": "CAF308",
+    "start": "2015-05-19 00:00:00",
+    "end": "2015-06-17 23:00:00",
+    "records": 720,
+    "expected_hourly_records": 720,
+    "missing_moisture": 0,
+    "missing_temperature": 0,
+    "sampling_interval_h": 1,
+    "days_without_irrigation": 30.0
+  },
+  "descriptive": {
+    "moisture": {
+      "n": 720,
+      "mean": 17.025,
+      "std": 3.925,
+      "min": 12.3,
+      "q1": 12.7,
+      "median": 17.1,
+      "q3": 21.0,
+      "max": 23.2,
+      "iqr": 8.3,
+      "cv_pct": 23.06,
+      "skew": 0.09
+    },
+    "temperature": {
+      "n": 720,
+      "mean": 16.332,
+      "std": 1.156,
+      "min": 14.0,
+      "q1": 15.4,
+      "median": 16.3,
+      "q3": 17.3,
+      "max": 18.6,
+      "iqr": 1.9,
+      "cv_pct": 7.08,
+      "skew": 0.18
+    },
+    "moisture_start": 23.2,
+    "moisture_end": 12.3,
+    "moisture_drop": 10.9,
+    "moisture_drop_pct": 47.0,
+    "moisture_slope_per_day": -0.444,
+    "temperature_slope_per_day": 0.106,
+    "pearson_r": -0.82,
+    "pearson_p": 3.4e-176,
+    "spearman_rho": -0.786,
+    "mean_diurnal_temp_range": 0.7,
+    "max_diurnal_temp_range": 1.1,
+    "normalisation": {
+      "soil_moisture_pct": {
+        "min": 14.6167,
+        "max": 23.2
+      },
+      "soil_temp_c": {
+        "min": 14.0667,
+        "max": 17.0833
+      }
+    },
+    "quality": {
+      "station": "CAF308",
+      "start": "2015-05-19 00:00:00",
+      "end": "2015-06-17 23:00:00",
+      "records": 720,
+      "expected_hourly_records": 720,
+      "missing_moisture": 0,
+      "missing_temperature": 0,
+      "sampling_interval_h": 1,
+      "days_without_irrigation": 30.0
+    }
+  },
+  "regression": {
+    "model": {
+      "mae": 0.048,
+      "rmse": 0.059,
+      "r2": 0.814,
+      "skill_vs_persistence_pct": 21.6
+    },
+    "persistence": {
+      "mae": 0.045,
+      "rmse": 0.067,
+      "r2": 0.763
+    },
+    "n_test": 205,
+    "n_refits": 8,
+    "train_r2": 0.838,
+    "coefficients": {
+      "moisture_now": 0.0081,
+      "delta_1": 1.3704,
+      "delta_3": 0.4118,
+      "delta_6": -0.6234,
+      "delta_12": -0.6115,
+      "delta_24": 0.7417,
+      "temp_now": 0.0369,
+      "temp_lag_12": 0.0005,
+      "hour_sin": -0.0264,
+      "hour_cos": 0.0186
+    },
+    "intercept": -0.802
+  },
+  "lstm": {
+    "model": {
+      "mae": 0.065,
+      "rmse": 0.077,
+      "r2": 0.684,
+      "skill_vs_persistence_pct": -33.5
+    },
+    "persistence": {
+      "mae": 0.045,
+      "rmse": 0.067,
+      "r2": 0.763
+    },
+    "mean_error_pct_points": -0.055,
+    "n_test": 205,
+    "n_refits": 8,
+    "epochs_total": 751,
+    "parameters": 1233,
+    "hidden_units": 16,
+    "lookback_h": 24,
+    "horizon_h": 12
+  },
+  "horizon_sweep": {
+    "1": {
+      "model": {
+        "mae": 0.003,
+        "rmse": 0.005,
+        "r2": 0.999,
+        "skill_vs_persistence_pct": 68.4
+      },
+      "persistence": {
+        "mae": 0.004,
+        "rmse": 0.009,
+        "r2": 0.997
+      }
+    },
+    "3": {
+      "model": {
+        "mae": 0.013,
+        "rmse": 0.018,
+        "r2": 0.988,
+        "skill_vs_persistence_pct": 48.7
+      },
+      "persistence": {
+        "mae": 0.013,
+        "rmse": 0.025,
+        "r2": 0.976
+      }
+    },
+    "6": {
+      "model": {
+        "mae": 0.03,
+        "rmse": 0.038,
+        "r2": 0.938,
+        "skill_vs_persistence_pct": 24.9
+      },
+      "persistence": {
+        "mae": 0.025,
+        "rmse": 0.044,
+        "r2": 0.917
+      }
+    },
+    "12": {
+      "model": {
+        "mae": 0.048,
+        "rmse": 0.059,
+        "r2": 0.814,
+        "skill_vs_persistence_pct": 21.6
+      },
+      "persistence": {
+        "mae": 0.045,
+        "rmse": 0.067,
+        "r2": 0.763
+      }
+    },
+    "24": {
+      "model": {
+        "mae": 0.076,
+        "rmse": 0.096,
+        "r2": 0.301,
+        "skill_vs_persistence_pct": -16.3
+      },
+      "persistence": {
+        "mae": 0.065,
+        "rmse": 0.089,
+        "r2": 0.399
+      }
+    },
+    "48": {
+      "model": {
+        "mae": 0.34,
+        "rmse": 0.506,
+        "r2": -33.234,
+        "skill_vs_persistence_pct": -1130.3
+      },
+      "persistence": {
+        "mae": 0.119,
+        "rmse": 0.144,
+        "r2": -1.783
+      }
+    }
+  },
+  "lstm_ablation": {
+    "with_temperature": {
+      "model": {
+        "mae": 0.089,
+        "rmse": 0.112,
+        "r2": 0.328,
+        "skill_vs_persistence_pct": -183.7
+      },
+      "epochs_total": 851
+    },
+    "rate_only": {
+      "model": {
+        "mae": 0.065,
+        "rmse": 0.077,
+        "r2": 0.684,
+        "skill_vs_persistence_pct": -33.5
+      }
+    }
+  }
+}

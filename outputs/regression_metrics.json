@@ -1,0 +1,29 @@
+{
+  "model": {
+    "mae": 0.048,
+    "rmse": 0.059,
+    "r2": 0.814,
+    "skill_vs_persistence_pct": 21.6
+  },
+  "persistence": {
+    "mae": 0.045,
+    "rmse": 0.067,
+    "r2": 0.763
+  },
+  "n_test": 205,
+  "n_refits": 8,
+  "train_r2": 0.838,
+  "coefficients": {
+    "moisture_now": 0.0081,
+    "delta_1": 1.3704,
+    "delta_3": 0.4118,
+    "delta_6": -0.6234,
+    "delta_12": -0.6115,
+    "delta_24": 0.7417,
+    "temp_now": 0.0369,
+    "temp_lag_12": 0.0005,
+    "hour_sin": -0.0264,
+    "hour_cos": 0.0186
+  },
+  "intercept": -0.802
+}

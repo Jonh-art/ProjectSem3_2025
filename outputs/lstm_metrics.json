@@ -1,0 +1,21 @@
+{
+  "model": {
+    "mae": 0.065,
+    "rmse": 0.077,
+    "r2": 0.684,
+    "skill_vs_persistence_pct": -33.5
+  },
+  "persistence": {
+    "mae": 0.045,
+    "rmse": 0.067,
+    "r2": 0.763
+  },
+  "mean_error_pct_points": -0.055,
+  "n_test": 205,
+  "n_refits": 8,
+  "epochs_total": 751,
+  "parameters": 1233,
+  "hidden_units": 16,
+  "lookback_h": 24,
+  "horizon_h": 12
+}
