@@ -1,0 +1,18 @@
+task_id,user_story,task,estimate_h,status
+T-01,US-01,"Collect Raspberry Pi 4, capacitive probe, ADS1115, DHT22 and plant",2,Done
+T-02,US-01,Wire probe to ADS1115 and ADS1115/DHT22 to the Pi GPIO header,3,Done
+T-03,US-01,"Calibrate the probe in air and in water, fix ADC_DRY / ADC_WET",2,Done
+T-04,US-02,"Write sensor_logger.py (ADC read, DHT22 retry, CSV append)",5,Done
+T-05,US-02,Deploy the cron entry and verify 30-minute sampling for 48 h,2,Done
+T-06,US-03,Download the public CAF dataset and extract the CAF308 window,2,Done
+T-07,US-03,"Data quality checks: gaps, duplicates, out-of-range values",2,Done
+T-08,US-03,Implement median filter and moving average denoising,4,Done
+T-09,US-03,Implement min-max normalisation fitted on the training part,2,Done
+T-10,US-04,"Descriptive statistics script (mean, std, min, max, IQR)",3,Done
+T-11,US-04,"Time-series, distribution and correlation figures",3,Done
+T-12,US-05,Linear regression baseline with 12-hour horizon,4,Done
+T-13,US-06,"LSTM model, training loop and early stopping",8,Done
+T-14,US-06,"Evaluation, comparison table and error analysis",4,Done
+T-15,US-07,Write the report and the code appendix,8,Done
+T-16,US-07,Build the slide deck and record the video,6,Done
+T-17,US-08,"Git repository, commits and remote push to GitHub",2,Done
